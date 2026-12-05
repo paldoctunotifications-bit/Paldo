@@ -3494,6 +3494,13 @@ try {
         if ($startDate < date('Y-m-d')) {
             respond(422, ['error' => 'The selected rental start date has passed. Choose today or a future date using Philippine Time.']);
         }
+        if ($startDate === date('Y-m-d') &&
+            preg_match('/-\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*$/i', (string)($data['pickupTime'] ?? ''), $slotEnd)) {
+            $endHour = ((int)$slotEnd[1] % 12) + (strtoupper($slotEnd[3]) === 'PM' ? 12 : 0);
+            if ($endHour * 60 + (int)$slotEnd[2] <= (int)date('G') * 60 + (int)date('i')) {
+                respond(422, ['error' => 'That pickup time slot has already ended today. Choose a later slot or a future date.']);
+            }
+        }
         $dueDate = (new DateTimeImmutable($startDate))->modify('+' . $days . ' days')->format('Y-m-d');
         $db->beginTransaction();
         $userLock = $db->prepare('SELECT id FROM users WHERE id = :id FOR UPDATE');
