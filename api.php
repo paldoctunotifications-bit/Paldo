@@ -2649,6 +2649,9 @@ try {
         if ($meetupDate !== '' && !valid_iso_date($meetupDate)) {
             respond(422, ['error' => 'Enter a valid pickup date (YYYY-MM-DD).']);
         }
+        if ($meetupDate !== '' && $meetupDate < date('Y-m-d')) {
+            respond(422, ['error' => 'Pickup date cannot be in the past (Philippine time).']);
+        }
         if ($listingType === 'sale' && !in_array($meetupLocation, RENTAL_STATIONS, true)) {
             respond(422, ['error' => 'Choose a campus meetup station from the list.']);
         }

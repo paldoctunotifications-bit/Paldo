@@ -570,6 +570,13 @@
     $("usedItemContactConsent").required = !rentListing;
     $("usedItemContactPhone").required = !rentListing;
     $("usedItemMeetupLocation").required = !rentListing;
+    if ($("usedItemMeetupDate")) {
+      var phToday = todayPhilippines();
+      $("usedItemMeetupDate").min = phToday;
+      if (!$("usedItemMeetupDate").value || $("usedItemMeetupDate").value < phToday) {
+        $("usedItemMeetupDate").value = phToday;
+      }
+    }
     $("usedItemCondition").required = !rentListing;
     if ($("usedItemContactPhone") && !$("usedItemContactPhone").value &&
         state.user && state.user.phone) {
@@ -3862,6 +3869,11 @@
         if (listingType === "rent" && (!state.rentalProviderApplication ||
             state.rentalProviderApplication.status !== "approved")) {
           showToast("Apply and wait for rental-provider approval before submitting a rental item.", "error");
+          return;
+        }
+        if (listingType === "sale" && $("usedItemMeetupDate") && $("usedItemMeetupDate").value &&
+            $("usedItemMeetupDate").value < todayPhilippines()) {
+          showToast("Pickup date cannot be in the past (Philippine time).", "error");
           return;
         }
         apiRequest("used-listings", {
