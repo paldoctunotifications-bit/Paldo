@@ -1,0 +1,6 @@
+.env
+.env.*
+/private_uploads/
+/test_admin.php
+/reset_admin.php
+*.log

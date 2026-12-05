@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>₱aldo: A Student-Centered Stationery Rental Management System</title>
+  <meta name="description" content="₱aldo is a student-centered rental management system that helps students earn from underused academic items and gives fellow students a lower-cost alternative to buying." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261204-dispatch-dark-text-v4" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261104-blue-peso" />
+</head>
+<body>
+
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite">
+    <span class="page-loader-spinner" aria-hidden="true"></span>
+    <strong>Loading ₱aldo...</strong>
+  </div>
+
+  <nav class="pub-navbar" id="pubNavbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand" id="navBrandHome">
+        <div class="brand-icon" id="navLogoIcon" style="cursor:pointer;" onclick="event.preventDefault();event.stopPropagation();document.getElementById('adminPassModal').classList.remove('hidden');"><span style="pointer-events:none;">₱</span></div>
+        <div class="brand-text">
+          <strong>₱aldo</strong>
+          <small>Stationery Rental System</small>
+        </div>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <button type="button" class="nav-link active" data-page="landing">Home</button>
+        <button type="button" class="nav-link" data-page="catalog">Rents</button>
+        <button type="button" class="nav-link" data-page="about">About Us</button>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btnOpenLogin">Log In</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnOpenRegister">Sign Up</button>
+      </div>
+      <button type="button" class="mobile-toggle" id="mobileToggle">☰</button>
+    </div>
+  </nav>
+
+  <div class="user-topbar hidden" id="userTopbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand" id="userBrandHome">
+        <div class="brand-icon"><span>₱</span></div>
+        <div class="brand-text">
+          <strong>₱aldo</strong>
+          <small>Stationery Rental System</small>
+        </div>
+      </a>
+      <div class="nav-links" id="userNavLinks">
+        <button type="button" class="nav-link active" data-upage="dashboard">Dashboard</button>
+        <button type="button" class="nav-link" data-upage="browse">Browse Rentals</button>
+        <button type="button" class="nav-link" data-upage="my-rentals">My Rentals</button>
+        <button type="button" class="nav-link" data-upage="history">History</button>
+        <button type="button" class="nav-link" data-upage="help">Help &amp; Sell</button>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="notif-btn" id="userNotifBtn" aria-label="Notifications" title="Notifications">
+          <svg class="notif-bell-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot hidden" id="userNotifBadge">0</span>
+        </button>
+        <div class="user-menu-wrap">
+          <button type="button" class="user-pill" id="userPill" aria-haspopup="menu" aria-expanded="false">
+            <span class="user-avatar-sm" id="userAvatarSm">MS</span>
+            <span class="user-name-sm" id="userNameSm"></span>
+            <span class="user-menu-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="user-profile-menu hidden" id="userProfileMenu" role="menu">
+            <button type="button" class="theme-toggle user-theme-toggle" data-theme-toggle role="menuitem" aria-label="Switch to dark mode" aria-pressed="false">
+              <span class="theme-toggle-track" aria-hidden="true"><span></span></span>
+              <span data-theme-label>Light mode</span>
+            </button>
+            <button type="button" id="btnOpenProfile" role="menuitem">My Profile &amp; Settings</button>
+            <button type="button" id="btnUserLogout" role="menuitem">Log Out</button>
+          </div>
+        </div>
+        <button type="button" class="mobile-toggle" id="userMobileToggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </div>
+  <nav class="mobile-bottom-nav hidden" id="mobileBottomNav" aria-label="Mobile navigation">
+    <button type="button" class="mbn-item active" data-upage="dashboard"><span>🏠</span><small>Home</small></button>
+    <button type="button" class="mbn-item" data-upage="browse"><span>🛒</span><small>Browse</small></button>
+    <button type="button" class="mbn-item" data-upage="my-rentals"><span>📦</span><small>Rentals</small></button>
+    <button type="button" class="mbn-item" data-upage="history"><span>🕘</span><small>History</small></button>
+    <button type="button" class="mbn-item" data-upage="help"><span>💬</span><small>Help</small></button>
+  </nav>
+
+  <main id="mainContent">
+
+    <section class="page-section active" id="page-landing">
+      <div class="hero">
+        <div class="hero-bg-shapes">
+          <div class="shape shape-1"></div>
+          <div class="shape shape-2"></div>
+          <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-text">
+            <div class="hero-badge"> Cebu Technological University · Daanbantayan Campus</div>
+            <h1>Rent Academic Kits &amp; Supplies <span class="gradient-text">Without Buying</span></h1>
+            <p class="hero-desc">₱aldo helps students enrolled at <strong>Cebu Technological University, Daanbantayan Campus</strong> access academic tools, laboratory equipment, drafting materials, and stationery at student-friendly rental rates without buying expensive items they only need temporarily.</p>
+            <div class="hero-btns">
+              <button type="button" class="btn btn-primary btn-lg" id="btnHeroBrowse"> Browse Rental Kits</button>
+              <button type="button" class="btn btn-outline btn-lg" id="btnHeroLearn"> How It Works</button>
+            </div>
+            <div class="hero-stats">
+              <div class="hstat"><strong>Daanbantayan</strong><span>Campus students welcome</span></div>
+              <div class="hstat-sep"></div>
+              <div class="hstat"><strong id="homeAvailableUnits">0</strong><span>Available rental units</span></div>
+              <div class="hstat-sep"></div>
+              <div class="hstat"><strong>One Campus</strong><span>Daanbantayan pickup</span></div>
+            </div>
+          </div>
+          <div class="hero-cards-showcase">
+            <div class="ctu-hero-card">
+              <img src="logo/Cebu_Technological_University_Logo%20(1).png" alt="" />
+              <h2>Cebu Technological University</h2>
+              <p>Daanbantayan Campus</p>
+              <span>Agujo, Daanbantayan, Cebu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-wrap" id="featuredSection">
+        <div class="section-header-row">
+          <div>
+            <span class="kicker">FEATURED ACADEMIC GEAR</span>
+            <h2>Rent Microcontrollers, IoT Kits &amp; Stationery</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnViewAllCatalog">View Full Catalog ➔</button>
+        </div>
+        <div class="cat-chips-row" id="homeCatChips">
+          <button type="button" class="chip active" data-hcat="all"> All</button>
+          <button type="button" class="chip" data-hcat="microcontroller"> Arduino &amp; ESP32</button>
+          <button type="button" class="chip" data-hcat="iot"> IoT</button>
+          <button type="button" class="chip" data-hcat="prototyping"> Breadboards</button>
+          <button type="button" class="chip" data-hcat="cables"> Cables</button>
+          <button type="button" class="chip" data-hcat="stationery"> Stationery</button>
+        </div>
+        <div class="items-grid" id="homeFeaturedGrid"></div>
+      </div>
+
+      <div class="section-wrap dark-section" id="howSection">
+        <div class="section-header-row center">
+          <div>
+            <span class="kicker light">SIMPLE &amp; TRANSPARENT</span>
+            <h2 class="light">How ₱aldo Rentals Work</h2>
+          </div>
+        </div>
+        <div class="steps-row">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Choose &amp; Reserve</h3>
+            <p>Browse the current inventory and check each item's live availability and rate.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Pick Up at Daanbantayan Campus</h3>
+            <p>Bring your valid CTU Daanbantayan Campus student ID or Certificate of Registration (COR) and pay using your preferred payment method.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Return Your Equipment</h3>
+            <p>Bring the equipment back by its due date for staff inspection and deposit processing.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-wrap">
+        <div class="why-grid">
+          <div class="why-card">
+            
+            <h3>Save on Academic Costs</h3>
+            <p>Rent items for classes and projects at a lower cost than buying equipment you only need temporarily.</p>
+          </div>
+          <div class="why-card">
+            
+            <h3>Browse Current Stock</h3>
+            <p>Check the live rental inventory and item details before making a reservation.</p>
+          </div>
+          <div class="why-card">
+            
+            <h3>Zero E-Waste</h3>
+            <p>Shared resources help students make practical use of campus equipment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="page-catalog">
+      <div class="section-wrap">
+        <div class="page-title-box">
+          <div>
+            <h1> Equipment &amp; Stationery Rental Catalog</h1>
+            <p>Browse and rent equipment for your university projects.</p>
+          </div>
+          <div class="live-badge"><span class="pulse-dot"></span><span id="catalogAvailability">Loading inventory...</span></div>
+        </div>
+        <div class="catalog-toolbar">
+          <div class="search-wrap">
+            
+            <input type="search" id="catalogSearch" placeholder="Search Arduino, ESP32, Breadboard, HDMI, IoT..." />
+          </div>
+          <div class="cat-chips-row" id="catalogCatChips">
+            <button type="button" class="chip active" data-ccat="all">All</button>
+            <button type="button" class="chip" data-ccat="microcontroller"> Microcontrollers</button>
+            <button type="button" class="chip" data-ccat="iot"> IoT</button>
+            <button type="button" class="chip" data-ccat="prototyping"> Prototyping</button>
+            <button type="button" class="chip" data-ccat="cables"> Cables</button>
+            <button type="button" class="chip" data-ccat="stationery"> Stationery</button>
+            <button type="button" class="chip" data-catalog-sort="catalogGrid">A–Z ↑</button>
+          </div>
+        </div>
+        <div class="items-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <section class="page-section" id="page-about">
+      <div class="section-wrap">
+        <div class="about-hero-block">
+          <img class="about-school-logo" src="logo/Cebu_Technological_University_Logo%20(1).png" alt="Cebu Technological University, Daanbantayan Campus official logo" />
+          <span class="kicker">ABOUT ₱ALDO</span>
+          <h1>₱aldo: A Student-Centered Stationery Rental Management System</h1>
+          <p class="about-lead">₱aldo is a student-centered rental management system designed to help students earn by offering academic items they are not currently using, while giving fellow students a more affordable way to access supplies and equipment. Renting instead of buying costly items used only occasionally can help students save money for their academic needs.</p>
+        </div>
+        <div class="about-cards-row">
+          <div class="about-card">
+            <h2>The Challenge</h2>
+            <p>Students may own useful academic items that sit unused, while classmates may need those same items temporarily but find buying them costly.</p>
+          </div>
+          <div class="about-card">
+            <h2>The ₱aldo Solution</h2>
+            <p>₱aldo aims to help students earn from underused academic items and help renters spend less by borrowing what they need for classes and projects. Clear rental rates and deposits help students understand the cost before reserving.</p>
+          </div>
+        </div>
+        <div class="about-info-grid">
+          <div class="info-block">
+            <h3>Daanbantayan Campus Location</h3>
+            <p><strong>Campus:</strong> Cebu Technological University, Daanbantayan Campus</p>
+            <p><strong>Address:</strong> Agujo, Daanbantayan, Cebu</p>
+            <p><strong>Eligibility:</strong> For currently enrolled students of CTU Daanbantayan Campus.</p>
+          </div>
+          <div class="info-block">
+            <h3> Hub Policies</h3>
+            <ul>
+              <li>Valid CTU student ID or Certificate of Registration (COR) required.</li>
+              <li>Component checklist verified before release and upon return.</li>
+              <li>Refundable deposits are processed by staff when equipment is returned in good condition.</li>
+              <li>Return equipment by its due date or contact Daanbantayan Campus rental staff about an extension.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="page-user-dashboard">
+      <div class="section-wrap">
+        <div class="dash-welcome" id="dashWelcome">
+          <div>
+            <h1> Welcome back, <span id="dashUserName">Maria</span>!</h1>
+            <p>Here is your rental overview and quick actions.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnDashRentKit"> Rent a Kit</button>
+        </div>
+        <div class="dash-metrics">
+          <div class="metric-card mc-blue">
+            <span class="mc-icon"></span>
+            <div class="mc-data">
+              <span class="mc-val" id="dashActiveCount">2</span>
+              <span class="mc-label">Active Rentals</span>
+            </div>
+          </div>
+          <div class="metric-card mc-amber">
+            <span class="mc-icon"></span>
+            <div class="mc-data">
+              <span class="mc-val" id="dashDueCount">1</span>
+              <span class="mc-label">Due Today</span>
+            </div>
+          </div>
+          <div class="metric-card mc-green">
+            <span class="mc-icon"></span>
+            <div class="mc-data">
+              <span class="mc-val" id="dashDepositHeld">₱0</span>
+              <span class="mc-label">Deposits Held</span>
+            </div>
+          </div>
+          <div class="metric-card mc-purple">
+            <span class="mc-icon"></span>
+            <div class="mc-data">
+              <span class="mc-val" id="dashPendingCount">0</span>
+              <span class="mc-label">Pending / Approved</span>
+            </div>
+          </div>
+        </div>
+        <div id="dashPendingNotice" class="hidden" style="margin-top: 16px; padding: 12px 18px; border-radius: 8px; background: var(--surface-alt); border-left: 4px solid var(--primary); font-size: 0.92rem; display: flex; align-items: center; justify-content: space-between; gap: 12px;"></div>
+        <div class="dash-rent-section">
+          <div class="section-header-row">
+            <div>
+              <h2> Quick Rent — Available Equipment</h2>
+              <p>Browse and rent items directly from your dashboard.</p>
+            </div>
+          </div>
+          <div id="dashboardRentalEligibilityBanner" class="overdue-banner hidden" role="alert" data-rental-eligibility-banner></div>
+          <div class="items-grid" id="dashRentalGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="page-user-browse">
+      <div class="section-wrap">
+        <div class="page-title-box">
+          <div>
+            <h1> Full Equipment Catalog</h1>
+            <p>Browse all available items for rental.</p>
+          </div>
+        </div>
+        <div id="browseRentalEligibilityBanner" class="overdue-banner hidden" role="alert" data-rental-eligibility-banner></div>
+        <div class="catalog-toolbar">
+          <div class="search-wrap">
+            
+            <input type="search" id="browseSearch" placeholder="Search items..." />
+          </div>
+          <div class="cat-chips-row" id="browseCatChips">
+            <button type="button" class="chip active" data-bcat="all">All</button>
+            <button type="button" class="chip" data-bcat="microcontroller"> MCU</button>
+            <button type="button" class="chip" data-bcat="iot"> IoT</button>
+            <button type="button" class="chip" data-bcat="prototyping"> Proto</button>
+            <button type="button" class="chip" data-bcat="cables"> Cables</button>
+            <button type="button" class="chip" data-bcat="stationery"> Stationery</button>
+            <button type="button" class="chip" data-catalog-sort="browseGrid">A–Z ↑</button>
+          </div>
+        </div>
+        <div class="items-grid" id="browseGrid"></div>
+      </div>
+    </section>
+
+    <section class="page-section" id="page-user-my-rentals">
+      <div class="section-wrap">
+        <div class="page-title-box">
+          <div>
+            <h1> My Rental Requests</h1>
+            <p>Track pending requests, approved reservations, active rentals, deadlines, and deposits.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnMyRentMore"> Rent More</button>
+        </div>
+        <p class="pickup-note"><strong>Request review notice:</strong> A rental request that is not approved or rejected within 24 hours will be considered rejected automatically.</p>
+        <div id="rentalTimelineWrap"></div>
+        <div class="table-card">
+          <div id="studentOverdueBanner" class="overdue-banner hidden" role="alert" data-rental-eligibility-banner></div>
+          <table class="data-table" id="myRentalsTable">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Loan ID</th>
+                <th>Start Date</th>
+                <th>Due Date</th>
+                <th>Rate</th>
+                <th>Deposit</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="myRentalsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="page-user-history">
+      <div class="section-wrap">
+        <div class="page-title-box">
+          <div>
+            <h1> Rental History</h1>
+            <p>Past transactions and completed rentals.</p>
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Loan ID</th>
+                <th>Period</th>
+                <th>Total Paid</th>
+                <th>Deposit</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="page-user-help">
+      <div class="section-wrap">
+        <div class="page-title-box">
+          <div><h1>Help Center &amp; Student Marketplace</h1><p>Ask an administrator for help or submit an item for rent or sale to other CTU Daanbantayan Campus students.</p></div>
+        </div>
+        <div class="admin-card">
+          <h3>Quick Guide</h3>
+          <ol>
+            <li>Browse Rentals, choose an item, and select dates within the displayed rental limit.</li>
+            <li>Submit a request and wait for an administrator to approve it.</li>
+            <li>Rental requests must be approved or rejected within 24 hours; otherwise, they are considered rejected automatically.</li>
+            <li>Pay the rental fee and deposit with staff; pickup is verified after the payments are recorded.</li>
+            <li>Return the item on time. Excellent, Good, and Fair returns qualify for a full deposit refund; damaged items are assessed by staff.</li>
+            <li>New rental requests are paused for overdue items or unresolved damage/loss cases until staff records the return, completes the assessment and any required settlement, and marks the case Done.</li>
+            <li>Check Notifications for reminders and replies, or send a help request below.</li>
+          </ol>
+        </div>
+        <div class="admin-card">
+          <h3>Would You Like to Rent Out or Sell an Item?</h3>
+            <p>Choose to rent your item through the rental catalog or sell it through the student marketplace. An administrator reviews each listing before it goes live.</p>
+            <div id="providerApprovedGuide"></div>
+            <form id="usedListingForm">
+              <div class="form-group"><label for="usedListingType">What would you like to do?</label><select id="usedListingType" required><option value="sale">Sell my item</option><option value="rent">Apply as a Rental Provider</option></select></div>
+              <div id="itemBasicFields">
+                <div class="form-group"><label for="usedItemTitle">Item name</label><input id="usedItemTitle" maxlength="190" required /></div>
+                <div class="form-group"><label for="usedItemDescription">Description</label><textarea id="usedItemDescription" rows="3" maxlength="2000" required></textarea></div>
+              </div>
+              <div id="saleListingFields">
+              <div class="form-row">
+                <div class="form-group f1"><label for="usedItemPrice">Asking price (₱)</label><input type="number" id="usedItemPrice" min="0" max="99999999.99" step="0.01" required /></div>
+                <div class="form-group f1"><label for="usedItemCondition">Condition</label><select id="usedItemCondition" required><option>Excellent</option><option>Good</option><option>Fair</option></select></div>
+              </div>
+              <div class="form-group"><label for="usedItemContactPhone">Contact number for administrator review *</label><input id="usedItemContactPhone" type="tel" maxlength="30" autocomplete="tel" placeholder="e.g. 09xx xxx xxxx or +63 9xx xxx xxxx" required /><small>Administrators can use this number to contact you about the listing. Buyers will contact you through your email if you agree below.</small></div>
+              <div class="form-group"><label for="usedItemMeetupLocation">Campus meetup station *</label><select id="usedItemMeetupLocation" required>
+                <option value="">Choose a meetup station</option>
+                <option value="CODETECH office">CODETECH office</option>
+                <option value="SSG office">SSG office</option>
+                <option value="Kalambuan Gymnatorium">Kalambuan Gymnatorium</option>
+                <option value="University Library">University Library</option>
+                <option value="Tmf Office">Tmf Office</option>
+                <option value="Smart Room">Smart Room</option>
+                <option value="Student Lounge">Student Lounge</option>
+                <option value="Canteen">Canteen</option>
+                <option value="ROTC building">ROTC building</option>
+                <option value="Education building">Education building</option>
+                <option value="COTE building">COTE building</option>
+                <option value="Administration Building">Administration Building</option>
+              </select></div>
+              <div class="form-row">
+                <div class="form-group f1"><label for="usedItemMeetupDate">Pickup date</label><input type="date" id="usedItemMeetupDate" /></div>
+                <div class="form-group f1"><label for="usedItemMeetupTime">Pickup time</label><input type="time" id="usedItemMeetupTime" /></div>
+              </div>
+              <div class="form-group"><label><input type="checkbox" id="usedItemContactConsent" required /> I agree to share my account email with signed-in students interested in this approved listing.</label></div>
+              </div>
+              <div id="rentalListingFields" class="hidden">
+                <div id="rentalProviderApplicationPanel" class="admin-card">
+                  <h4>Apply to Become an Approved Rental Provider</h4>
+                  <p>Your application is reviewed by the system owner. If approved, your account receives administrator access to manage your own rental items, but not system-owner privileges.</p>
+                  <ul>
+                    <li>Be officially enrolled at CTU Daanbantayan Campus and have a valid CTU student ID.</li>
+                    <li>Use an active email, complete university-registered name, student ID, current year level and program, and active contact number.</li>
+                    <li>Upload a clear photo of your valid student ID for verification.</li>
+                    <li>Agree to the Terms and Conditions, rental policies, return schedule, and item-handling guidelines.</li>
+                    <li>Pay the required security deposit before each item is released.</li>
+                    <li>Have no outstanding rental fees or unresolved penalties, and return prior rentals in good condition.</li>
+                  </ul>
+                  <div id="rentalProviderStatus" class="dispatch-col"></div>
+                    <div class="form-row">
+                      <div class="form-group f1"><label for="providerFullName">Full name *</label><input id="providerFullName" maxlength="190" placeholder="Your full name" required /></div>
+                      <div class="form-group f1"><label for="providerStudentId">School ID number *</label><input id="providerStudentId" maxlength="60" placeholder="e.g. 1386338" required /></div>
+                    </div>
+                    <div class="form-row">
+                      <div class="form-group f1"><label for="providerYearLevel">Year level *</label><input id="providerYearLevel" maxlength="40" placeholder="e.g. 2nd Year" required /></div>
+                      <div class="form-group f1"><label for="providerSection">Section *</label><input id="providerSection" maxlength="80" placeholder="e.g. BSIT-2A" required /></div>
+                    </div>
+                    <div class="form-group"><label for="providerStudentIdPhoto">Attach School ID image *</label><input id="providerStudentIdPhoto" type="file" accept="image/jpeg,image/png,image/webp" required /><small>JPEG, PNG, or WebP; maximum 4 MB. Only administrators can view this verification image.</small></div>
+                    <div class="form-group"><label><input type="checkbox" id="providerEnrollmentConfirmed" required /> I confirm that I am officially enrolled at CTU Daanbantayan Campus, and my account name, student ID, course/program, and contact number are accurate.</label></div>
+                    <div class="form-group"><label><input type="checkbox" id="providerEmailConfirmed" required /> I confirm that the email address on my account is active and accessible.</label></div>
+                    <div class="form-group"><label><input type="checkbox" id="providerTermsAccepted" required /> I agree to the system Terms and Conditions.</label></div>
+                    <div class="form-group"><label><input type="checkbox" id="providerRentalPolicyAccepted" required /> I agree to the rental policies, return schedule, and item-handling guidelines.</label></div>
+                    <div class="form-group"><label><input type="checkbox" id="providerDepositPolicyAccepted" required /> I understand the required security deposit must be paid before a rented item is released.</label></div>
+                    <button id="btnRentalProviderApply" type="submit" formnovalidate class="btn btn-primary">Submit Rental Provider Application</button>
+                </div>
+                <div id="rentalProviderListingFields" class="hidden">
+                <div class="form-group"><label for="usedItemCategory">Rental category</label><select id="usedItemCategory"><option value="microcontroller">Microcontroller</option><option value="prototyping">Prototyping</option><option value="iot">IoT</option><option value="cables">Cables</option><option value="stationery">Stationery</option></select></div>
+                <div class="form-row">
+                  <div class="form-group f1"><label for="usedItemRate">Daily rental rate (₱)</label><input type="number" id="usedItemRate" min="0.01" max="99999999.99" step="0.01" /></div>
+                  <div class="form-group f1"><label for="usedItemDeposit">Refundable deposit (₱)</label><input type="number" id="usedItemDeposit" min="0" max="99999999.99" step="0.01" /></div>
+                  <div class="form-group f1"><label for="usedItemStock">Units available</label><input type="number" id="usedItemStock" min="1" max="10000" step="1" /></div>
+                </div>
+                <div class="form-group"><label for="usedItemRentalCondition">Condition</label><select id="usedItemRentalCondition"><option>Excellent</option><option>Good</option><option>Fair</option></select></div>
+                <p>Approved items appear in Rentals and use the normal rental, deposit, and return workflow. Rental earnings and payouts are settled with the administrator.</p>
+                </div>
+              </div>
+              <button id="btnSubmitItemListing" type="submit" class="btn btn-primary">Submit Item for Review</button>
+            </form>
+        </div>
+
+        <div class="admin-card" style="margin-top:20px;">
+          <h3>Need more help?</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:12px;">Get in touch:</p>
+          <div class="contact-tiles">
+            <button type="button" class="contact-tile" id="btnOpenStudentChat">
+              <span class="contact-tile-icon">💬</span>
+              <div>
+                <strong>Chat with Us</strong>
+                <small>Live chat with an administrator</small>
+              </div>
+            </button>
+            <button type="button" class="contact-tile" id="btnToggleTicketForm">
+              <span class="contact-tile-icon">📝</span>
+              <div>
+                <strong>Send Help Ticket</strong>
+                <small>Submit a formal support request</small>
+              </div>
+            </button>
+          </div>
+          <div id="helpTicketFormWrap" class="hidden" style="margin-top:16px;">
+            <h4>Submit a Help Ticket</h4>
+            <form id="helpTicketForm">
+              <div class="form-group"><label for="helpSubject">Subject</label><input id="helpSubject" maxlength="190" required /></div>
+              <div class="form-group"><label for="helpMessage">How can we help?</label><textarea id="helpMessage" rows="4" maxlength="4000" required></textarea></div>
+              <button type="submit" class="btn btn-primary">Send Help Request</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="paldo-chat-widget hidden" id="studentChatWidget" role="dialog" aria-label="Paldo Chat">
+    <div class="pcw-header">
+      <div class="pcw-brand">
+        <div class="pcw-logo">₱</div>
+        <div>
+          <strong>Welcome to ₱aldo Chat</strong>
+          <small>₱aldo Customer Service</small>
+        </div>
+      </div>
+      <div class="pcw-actions">
+        <button type="button" class="pcw-icon-btn" id="btnRefreshStudentChat" title="Refresh chat" aria-label="Refresh chat">↻</button>
+        <button type="button" class="pcw-icon-btn" id="btnResetStudentChat" title="New chat" aria-label="New chat">🗑</button>
+        <button type="button" class="pcw-icon-btn" id="btnDownloadChatTranscript" title="Download transcript" aria-label="Download transcript">⬇</button>
+        <button type="button" class="pcw-icon-btn" id="btnCloseStudentChat" title="Close chat" aria-label="Close chat">✕</button>
+      </div>
+    </div>
+    <div class="pcw-body" id="pcwChatView">
+      <div class="chatbox-messages pcw-messages" id="studentChatMessages"></div>
+      <form id="studentChatForm" class="pcw-form">
+        <input id="studentChatInput" maxlength="2000" placeholder="Enter a reply" required />
+        <button type="submit" class="pcw-send-btn" aria-label="Send message">➤</button>
+      </form>
+    </div>
+    <div class="pcw-feedback hidden" id="pcwFeedbackView">
+      <p class="pcw-fb-title">Service?</p>
+      <div class="pcw-emojis" id="pcwEmojiGroup">
+        <button type="button" class="pcw-emoji" data-rating="1" title="Very dissatisfied">😡</button>
+        <button type="button" class="pcw-emoji" data-rating="2" title="Dissatisfied">🙁</button>
+        <button type="button" class="pcw-emoji" data-rating="3" title="Neutral">😐</button>
+        <button type="button" class="pcw-emoji" data-rating="4" title="Satisfied">🙂</button>
+        <button type="button" class="pcw-emoji" data-rating="5" title="Very Satisfied">😄</button>
+      </div>
+      <div class="pcw-fb-scale-labels"><span>Very dissatisfied</span><span>Very Satisfied</span></div>
+
+      <p class="pcw-fb-title">Did we resolve your issue?</p>
+      <div class="pcw-radios">
+        <label><input type="radio" name="pcwResolved" value="Yes" /> Yes</label>
+        <label><input type="radio" name="pcwResolved" value="No" /> No</label>
+        <label><input type="radio" name="pcwResolved" value="Don't know / Not applicable" /> Don't know / Not applicable</label>
+      </div>
+
+      <p class="pcw-fb-title">How easy or difficult was it to solve your issue?</p>
+      <div class="pcw-dots" id="pcwEaseGroup">
+        <button type="button" class="pcw-dot" data-ease="1" style="--dot-color:#2563eb;" title="1 - Very difficult"></button>
+        <button type="button" class="pcw-dot" data-ease="2" style="--dot-color:#0d9488;" title="2"></button>
+        <button type="button" class="pcw-dot" data-ease="3" style="--dot-color:#06b6d4;" title="3"></button>
+        <button type="button" class="pcw-dot" data-ease="4" style="--dot-color:#34d399;" title="4"></button>
+        <button type="button" class="pcw-dot" data-ease="5" style="--dot-color:#10b981;" title="5 - Very easy"></button>
+      </div>
+      <div class="pcw-fb-scale-labels"><span>Very difficult</span><span>Very easy</span></div>
+
+      <div class="form-group" style="margin:6px 0 2px;">
+        <label for="pcwFeedbackRemarks" class="pcw-fb-title" style="display:block;margin-bottom:4px;">Remarks (optional)</label>
+        <textarea id="pcwFeedbackRemarks" rows="2" maxlength="1000" placeholder="Share any additional remarks..." style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.86rem;resize:vertical;"></textarea>
+      </div>
+
+      <button type="button" class="pcw-submit-btn" id="btnSubmitChatFeedback">Submit</button>
+    </div>
+  </div>
+
+  <div class="admin-shell hidden" id="adminShell">
+    <div class="admin-sidebar-backdrop hidden" id="adminSidebarBackdrop"></div>
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="as-header">
+        <div class="as-brand">
+          <div class="brand-icon admin-icon"><span>A</span></div>
+          <div>
+            <strong>₱aldo Admin</strong>
+            <small>Rental Admin Dashboard</small>
+          </div>
+        </div>
+      </div>
+      <div class="as-menu" id="adminMenu">
+        <div class="as-cat">Core</div>
+        <button type="button" class="as-item active" data-av="admin-dashboard"> Dashboard</button>
+        <div class="as-cat">Inventory &amp; Items</div>
+        <button type="button" class="as-item" data-av="admin-inventory"> Inventory &amp; Items</button>
+        <div class="as-cat">Operations</div>
+        <button type="button" class="as-item" data-av="admin-rentals"> Rental Requests</button>
+        <button type="button" class="as-item" data-av="admin-overdue"> Overdue Mgmt</button>
+        <button type="button" class="as-item" data-av="admin-damage"> Damage &amp; Loss</button>
+        <div class="as-cat">Finance &amp; People</div>
+        <button type="button" class="as-item" data-av="admin-customers"> Customer Mgmt</button>
+        <button type="button" class="as-item" data-av="admin-payments"> Payment Mgmt</button>
+        <div class="as-cat">System</div>
+        <button type="button" class="as-item" data-av="admin-users"> User Mgmt</button>
+        <button type="button" class="as-item" data-av="admin-notifs"> Notifications</button>
+        <button type="button" class="as-item" data-av="admin-help"> Help &amp; Marketplace</button>
+        <button type="button" class="as-item" data-av="admin-settings"> Settings</button>
+      </div>
+      <div class="as-footer">
+        <div class="as-user">
+          <span class="as-avatar">AD</span>
+          <div><strong>Signed-in Administrator</strong><small>CTU Daanbantayan Campus</small></div>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+          <span class="theme-toggle-track" aria-hidden="true"><span></span></span>
+          <span data-theme-label>Light mode</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-xs" id="btnAdminExit">Exit Admin ➔</button>
+      </div>
+    </aside>
+
+    <div class="admin-main" id="adminMain">
+      <div class="admin-mobile-bar">
+        <button type="button" class="btn btn-outline btn-sm" id="adminMobileToggle" aria-label="Open admin menu">☰ Menu</button>
+        <strong>₱aldo Admin</strong>
+      </div>
+
+      <div class="admin-view active" id="av-admin-dashboard">
+        <div class="av-header">
+          <div><h1> Rental Dashboard</h1><p>Review student requests, check inventory, verify payments, and manage returns.</p></div>
+        </div>
+        <div class="admin-metrics">
+          <div class="am-card"><div class="am-top"><span>Total Requests &amp; Rentals</span></div><div class="am-val" id="adminTotalRentals">0</div><span class="am-sub">Recorded in the system</span></div>
+          <div class="am-card"><div class="am-top"><span>Available Items</span></div><div class="am-val text-info" id="adminAvailableItems">0</div><span class="am-sub">Ready for requested dates</span></div>
+          <div class="am-card"><div class="am-top"><span>Pending Requests</span></div><div class="am-val text-primary" id="adminPendingRentals">0</div><span class="am-sub">Waiting for admin review</span></div>
+          <div class="am-card"><div class="am-top"><span>Active Rentals</span></div><div class="am-val text-primary" id="adminActiveRentals">0</div><span class="am-sub">Picked up by students</span></div>
+          <div class="am-card"><div class="am-top"><span>Due Today</span></div><div class="am-val" id="adminDueTodayRentals">0</div><span class="am-sub">Active rentals to return</span></div>
+        </div>
+        <div class="admin-split">
+          <div class="admin-card">
+            <h3> Urgent Alerts</h3>
+            <div class="alert-list">
+              <p class="empty-state">Rental, overdue, and low-stock alerts will appear here when records are added.</p>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h3> Quick Actions</h3>
+            <div class="qa-grid">
+              <button type="button" class="qa-btn" data-jump="admin-inventory"> Manage Inventory &amp; Items</button>
+              <button type="button" class="qa-btn" data-jump="admin-rentals"> Review Requests &amp; Returns</button>
+              <button type="button" class="qa-btn" data-jump="admin-payments"> Record Payment</button>
+              <button type="button" class="qa-btn" data-jump="admin-overdue"> Review Overdue Items</button>
+              <button type="button" class="qa-btn" data-jump="admin-damage"> Review Damage/Loss</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-view" id="av-admin-inventory">
+        <div class="av-header"><div><h1> Inventory &amp; Items</h1><p>Manage rentable stationery and academic equipment, stock, availability, rates, deposits, and condition.</p></div><button type="button" class="btn btn-primary btn-sm" id="btnAddInventory"> Add Item</button></div>
+        <p class="pickup-note">The deposit stored on each item is for reference. Rental requests use the deposit percentage configured in System Settings.</p>
+        <div class="table-tools"><input type="search" data-admin-filter="admInventoryBody" placeholder="Filter inventory..." aria-label="Filter inventory" /><button type="button" class="btn btn-outline btn-sm" data-admin-sort="admInventoryBody" data-sort-mode="latest" data-sort-direction="desc">Latest ↓</button></div>
+        <div class="table-card"><table class="data-table"><thead><tr><th>Asset ID</th><th>Item</th><th>Category</th><th>Rate/Day</th><th>Stored Deposit</th><th>Stock</th><th>Available</th><th>Condition</th><th>Actions</th></tr></thead><tbody id="admInventoryBody"></tbody></table></div>
+      </div>
+
+      <div class="admin-view" id="av-admin-rentals">
+        <div class="av-header"><div><h1> Rental Management</h1><p>Review requests, approve or reject them, and record the outstanding rental fee and security deposit together after both are received.</p></div><button type="button" class="btn btn-outline btn-sm" id="btnRefreshAdminRentals">Refresh Requests</button></div>
+        <p class="pickup-note"><strong>24-hour review rule:</strong> Rental requests that are not approved or rejected within 24 hours will be considered rejected automatically.</p>
+        <div class="table-tools"><input type="search" data-admin-filter="admRentalsBody" placeholder="Filter rental requests..." aria-label="Filter rental requests" /><button type="button" class="btn btn-outline btn-sm" data-admin-sort="admRentalsBody" data-sort-mode="latest" data-sort-direction="desc">Latest ↓</button></div>
+        <div class="table-card"><div id="adminOverdueBanner" class="overdue-banner hidden" role="alert"></div><table class="data-table"><thead><tr><th>Request ID</th><th>Student / CTU ID</th><th>Item</th><th>Requested Dates</th><th>Fee</th><th>Deposit</th><th>Available for Dates</th><th>Status</th><th>Actions</th></tr></thead><tbody id="admRentalsBody"></tbody></table></div>
+      </div>
+
+      <div class="admin-view" id="av-admin-customers">
+        <div class="av-header"><div><h1> Customer Management</h1><p>View and manage student/customer accounts.</p></div></div>
+        <div class="table-tools"><input type="search" data-admin-filter="admCustomersBody" placeholder="Filter customers..." aria-label="Filter customers" /><button type="button" class="btn btn-outline btn-sm" data-admin-sort="admCustomersBody" data-sort-mode="latest" data-sort-direction="desc">Latest ↓</button></div>
+        <div class="table-card"><table class="data-table"><thead><tr><th>Student ID</th><th>Name</th><th>College</th><th>Email</th><th>Active Loans</th><th>Trust</th><th>Standing</th></tr></thead><tbody id="admCustomersBody"></tbody></table></div>
+        <div class="admin-card" style="margin-top:20px;">
+          <h3>CTU Daanbantayan Campus ID Verification</h3>
+          <p>Review the uploaded student ID before allowing a new student account to log in. ID images are private and visible only to the system owner.</p>
+          <div id="adminCampusVerifications"></div>
+        </div>
+      </div>
+
+      <div class="admin-view" id="av-admin-payments">
+        <div class="av-header"><div><h1> Payment Management</h1><p>Record money actually received: rental fees, deposits and fines. A refund is money actually returned after inspection. These records are the audit trail and do not process money.</p></div><button type="button" class="btn btn-primary btn-sm" id="btnRecordPayment"> Record Payment</button></div>
+        <p class="pickup-note">A fine records an assessed charge collected for an overdue, damaged, or lost item; an estimated penalty is not automatically charged. Wrong records can be cancelled with a reason (kept in history, excluded from totals). A duplicate non-empty transaction reference for the same rental/type is rejected.</p>
+        <div class="pay-stats">
+          <div class="ps-card"><span>Fees Recorded</span><strong class="text-success" id="paymentFeesTotal">₱0.00</strong></div>
+          <div class="ps-card"><span>Deposits Recorded</span><strong class="text-primary" id="paymentDepositsTotal">₱0.00</strong></div>
+          <div class="ps-card"><span>Refunds Recorded</span><strong class="text-info" id="paymentRefundsTotal">₱0.00</strong></div>
+          <div class="ps-card"><span>Fines Recorded</span><strong class="text-warning" id="paymentFinesTotal">₱0.00</strong></div>
+        </div>
+        <div class="table-tools"><input type="search" data-admin-filter="admPaymentsBody" placeholder="Filter payment records..." aria-label="Filter payment records" /><button type="button" class="btn btn-outline btn-sm" data-admin-sort="admPaymentsBody" data-sort-mode="latest" data-sort-direction="desc">Latest ↓</button></div>
+        <div class="table-card"><table class="data-table"><thead><tr><th>Ref #</th><th>Student</th><th>Item</th><th>Type</th><th>Amount</th><th>Method</th><th>Reference</th><th>Date</th><th>Actions</th></tr></thead><tbody id="admPaymentsBody"></tbody></table></div>
+      </div>
+
+      <div class="admin-view" id="av-admin-overdue">
+        <div class="av-header"><div><h1> Overdue Management</h1><p>Estimate the overdue amount, assess a fine when appropriate, and record payment in Payment Management. A returned item with an assessed unpaid fine remains on rental hold.</p></div><button type="button" class="btn btn-warning btn-sm" id="btnBroadcastOverdue"> Broadcast Notices</button></div>
+        <div class="table-tools"><input type="search" data-admin-filter="admOverdueBody" placeholder="Filter overdue rentals..." aria-label="Filter overdue rentals" /><button type="button" class="btn btn-outline btn-sm" data-admin-sort="admOverdueBody" data-sort-mode="latest" data-sort-direction="desc">Latest ↓</button></div>
+        <div class="table-card"><table class="data-table"><thead><tr><th>Loan ID</th><th>Student</th><th>Item</th><th>Due Date</th><th>Days Late</th><th>Penalty</th><th>Deposit</th><th>Actions</th></tr></thead><tbody id="admOverdueBody"></tbody></table></div>
+      </div>
+
+      <div class="admin-view" id="av-admin-damage">
+        <div class="av-header"><div><h1> Damage &amp; Loss Management</h1><p>New reports place the renter on hold. Assess the cost, record the remaining deposit refund (deposit minus assessment), and record any shortfall as a paid fine. Once all required settlement is recorded, staff can click Mark Done to clear the hold.</p></div><button type="button" class="btn btn-danger btn-sm" id="btnLogIncident"> Log Incident</button></div>
+        <div class="table-tools"><input type="search" data-admin-filter="admDamageBody" placeholder="Filter incidents..." aria-label="Filter incidents" /><button type="button" class="btn btn-outline btn-sm" data-admin-sort="admDamageBody" data-sort-mode="latest" data-sort-direction="desc">Latest ↓</button></div>
+        <div class="table-card"><table class="data-table"><thead><tr><th>Incident ID</th><th>Student</th><th>Equipment</th><th>Description</th><th>Cost / Assessment</th><th>Status</th><th>Date / Notes</th><th>Actions</th></tr></thead><tbody id="admDamageBody"></tbody></table></div>
+      </div>
+
+      <div class="admin-view" id="av-admin-reports">
+        <div class="av-header"><div><h1> Reports &amp; Analytics</h1><p>Review reports calculated from rental and inventory records. Rental fees are estimates, not verified payments.</p></div><div class="btn-group"><button type="button" class="btn btn-outline btn-sm" id="btnExportReport"> Export CSV</button><button type="button" class="btn btn-primary btn-sm" id="btnPrintReport"> Print</button></div></div>
+        <div class="report-tabs" id="reportTabs">
+          <button type="button" class="chip active" data-rtab="rental">Rental Volume</button>
+          <button type="button" class="chip" data-rtab="financial">Rental Fee Estimates</button>
+          <button type="button" class="chip" data-rtab="inventory">Inventory</button>
+          <button type="button" class="chip" data-rtab="overdue">Overdue</button>
+        </div>
+        <div class="admin-card" id="reportContent"></div>
+      </div>
+
+      <div class="admin-view" id="av-admin-users">
+        <div class="av-header"><div><h1> User &amp; Staff Management</h1><p>Renters can be granted administrator access by the system owner. The owner can later select “Revoke admin” to return them to renter access; their account and rental history stay intact.</p></div><button type="button" class="btn btn-outline btn-sm" id="btnRefreshUsers">Refresh Accounts</button></div>
+        <div class="table-tools"><input type="search" data-admin-filter="admUsersBody" placeholder="Filter accounts..." aria-label="Filter accounts" /><button type="button" class="btn btn-outline btn-sm" data-admin-sort="admUsersBody" data-sort-mode="latest" data-sort-direction="desc">Latest ↓</button></div>
+        <div class="table-card"><table class="data-table"><thead><tr><th>Name</th><th>Staff ID</th><th>Email</th><th>Role</th><th>Status</th><th>Access policy</th></tr></thead><tbody id="admUsersBody"></tbody></table></div>
+      </div>
+
+      <div class="admin-view" id="av-admin-help">
+        <div class="av-header"><div><h1> Help Center &amp; Student Item Listings</h1><p>Chat with students, view feedback remarks, reply to help tickets, and review items submitted for rent or sale.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-outline btn-sm" id="btnRefreshAdminChat">Refresh Chat</button><button type="button" class="btn btn-danger btn-sm" id="btnDeleteAdminChat">Delete Chat</button></div></div>
+        <div class="admin-card" style="margin-bottom:16px;">
+          <h3>💬 Student Live Chatbox</h3>
+          <div class="admin-chat-grid">
+            <div class="chat-threads-list" id="adminChatThreads">
+              <p class="empty-state">No student chats yet.</p>
+            </div>
+            <div class="chat-thread-panel">
+              <div class="chatbox-messages" id="adminChatMessages">
+                <p class="empty-state">Select a student conversation on the left to view messages.</p>
+              </div>
+              <form id="adminChatForm" class="chatbox-form">
+                <input id="adminChatInput" maxlength="2000" placeholder="Reply to student..." required />
+                <button type="submit" class="btn btn-primary btn-sm">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="admin-card" style="margin-bottom:16px;">
+          <h3>⭐ Chat Feedback &amp; Remarks</h3>
+          <div id="adminChatFeedback" class="dispatch-col"><p class="empty-state">No chat feedback submitted yet.</p></div>
+        </div>
+        <div><h2>Rental Provider Applications</h2><div id="adminRentalProviderApplications" class="dispatch-col"></div></div>
+        <div class="admin-split" style="margin-top:16px;">
+          <div><h2>Student Help Tickets</h2><div id="adminSupportTickets" class="dispatch-col"></div></div>
+          <div><h2>Student Item Listings (Sell &amp; Rent)</h2><div id="adminUsedListings" class="dispatch-col"></div></div>
+        </div>
+      </div>
+
+      <div class="admin-view" id="av-admin-notifs">
+        <div class="av-header"><div><h1> Notifications Center</h1><p>Dispatch buttons send in-app notices and Gmail alerts. Configure Gmail credentials on the server to enable email delivery; results report accepted sends.</p></div></div>
+        <div class="admin-split">
+          <div class="admin-card">
+            <h3>Auto Dispatch</h3>
+            <div class="dispatch-col">
+              <button type="button" class="dispatch-card dispatch-warning" id="btnDispatchOverdue">
+                <div class="dispatch-icon-box">
+                  <span class="dispatch-symbol">⚠</span>
+                </div>
+                <div class="dispatch-content">
+                  <div class="dispatch-title">Overdue Warnings</div>
+                  <div class="dispatch-desc">Notify students with active overdue rentals immediately</div>
+                </div>
+                <span class="dispatch-pill">Dispatch ➔</span>
+              </button>
+              <button type="button" class="dispatch-card dispatch-info" id="btnDispatchDueToday">
+                <div class="dispatch-icon-box">
+                  <span class="dispatch-symbol">📅</span>
+                </div>
+                <div class="dispatch-content">
+                  <div class="dispatch-title">Due Today Reminders</div>
+                  <div class="dispatch-desc">Remind students whose equipment is scheduled for return today</div>
+                </div>
+                <span class="dispatch-pill">Dispatch ➔</span>
+              </button>
+              <button type="button" class="dispatch-card dispatch-success" id="btnDispatchDepositRefund">
+                <div class="dispatch-icon-box">
+                  <span class="dispatch-symbol">💵</span>
+                </div>
+                <div class="dispatch-content">
+                  <div class="dispatch-title">Deposit Refund Receipts</div>
+                  <div class="dispatch-desc">Issue returned rental notices with refundable deposit clearance</div>
+                </div>
+                <span class="dispatch-pill">Dispatch ➔</span>
+              </button>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h3>Custom Notice</h3>
+            <form id="customNotifForm">
+              <div class="form-group"><label for="notifTo">Recipient</label><input type="text" id="notifTo" placeholder="Student ID, email, or ALL" /></div>
+              <div class="form-group"><label for="notifSubj">Subject</label><input type="text" id="notifSubj" placeholder="Rental pickup update" /></div>
+              <div class="form-group"><label for="notifMsg">Message</label><textarea id="notifMsg" rows="3" placeholder="Please return all kits before 4 PM..."></textarea></div>
+              <button type="submit" class="btn btn-primary btn-block">Dispatch Notice ➔</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-view" id="av-admin-settings">
+        <div class="av-header"><div><h1> System Settings</h1><p>Manage rental policies, prices, penalties, and system configuration.</p></div></div>
+        <div class="admin-card">
+          <form id="settingsForm" class="settings-grid">
+            <div class="form-group"><label for="sOverdue">Overdue Rate (₱/day)</label><input type="number" id="sOverdue" min="0" max="99999999.99" step="0.01" required /></div>
+            <div class="form-group"><label for="sMaxDays">Max Duration (days)</label><input type="number" id="sMaxDays" min="1" max="365" step="1" required /></div>
+            <div class="form-group"><label for="sDepPct">Deposit % of Rental Fee</label><input type="number" id="sDepPct" min="0" max="100" step="0.01" required /></div>
+            <div class="form-group"><label for="sHubOpen">Hub Opening Time</label><select id="sHubOpen"><option value="07:30 AM">07:30 AM</option><option value="08:00 AM" selected>08:00 AM</option><option value="08:30 AM">08:30 AM</option><option value="09:00 AM">09:00 AM</option></select></div>
+            <div class="form-group"><label for="sHubClose">Hub Closing / Return Deadline</label><select id="sHubClose"><option value="04:00 PM">04:00 PM</option><option value="04:30 PM">04:30 PM</option><option value="05:00 PM" selected>05:00 PM</option><option value="05:30 PM">05:30 PM</option><option value="06:00 PM">06:00 PM</option></select></div>
+            <p class="pickup-note full-w">The configured closing time defines the standard campus return deadline and overdue cutoff. Overdue penalty charges are estimates only.</p>
+            <div class="form-actions full-w"><button type="submit" class="btn btn-primary"> Save Settings</button></div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="footer-brand"><span>₱</span><strong>aldo</strong></div>
+        <p>A student-centered rental system that helps students earn from underused academic items while helping classmates save on supplies and equipment.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Navigation</strong>
+        <button type="button" data-page="landing">Home</button>
+        <button type="button" data-page="catalog">Rents</button>
+        <button type="button" data-page="about">About Us</button>
+      </div>
+      <div class="footer-col">
+        <strong>Campus Pickup Location</strong>
+        <span>Cebu Technological University</span>
+        <span>Daanbantayan Campus · Agujo, Daanbantayan, Cebu</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p id="footerCopyright">&copy; 2026 ₱aldo Academic Equipment &amp; Stationery Rental Hub · CTU Daanbantayan Campus</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="loginModalTitle"> Student Log In</h3>
+        <button type="button" class="modal-x" id="btnCloseLogin" aria-label="Close dialog" title="Close dialog (Esc)">&times;</button>
+      </div>
+      <form id="loginForm" class="modal-form">
+        <div class="form-group"><label for="loginEmail">Student Email / Student ID</label><input type="text" id="loginEmail" placeholder="Your CTU email or student ID" required /></div>
+        <div class="form-group"><label for="loginPass">Password</label><div class="password-input-wrap"><input type="password" id="loginPass" placeholder="Enter your password" required /><button type="button" class="password-visibility-toggle" data-toggle-password="loginPass" aria-controls="loginPass" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye-outline" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" /><circle class="eye-pupil" cx="12" cy="12" r="2.5" /><path class="eye-slash" d="m4 4 16 16" /></svg></button></div></div>
+        <button type="submit" class="btn btn-primary btn-block">Log In ➔</button>
+        <p class="form-switch hidden" id="loginVerificationNotice" role="status"></p>
+        <p class="form-switch"><button type="button" class="btn-link" id="btnOpenForgotPassword">Forgot your password?</button></p>
+        <p class="form-switch">Don&rsquo;t have an account? <button type="button" class="btn-link" id="btnSwitchToRegister">Sign Up</button></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="forgotPasswordModal" role="dialog" aria-modal="true" aria-labelledby="forgotPasswordTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="forgotPasswordTitle">Reset Your Password</h3>
+        <button type="button" class="modal-x" id="btnCloseForgotPassword" aria-label="Return to log in">&times;</button>
+      </div>
+      <p class="form-switch" id="forgotPasswordStatus" aria-live="polite">Enter your CTU School ID to receive a verification code at the email address registered to your account.</p>
+      <form id="forgotPasswordRequestForm" class="modal-form">
+        <div class="form-group"><label for="forgotStudentId">CTU School ID</label><input type="text" id="forgotStudentId" maxlength="40" autocomplete="username" required /></div>
+        <button type="submit" class="btn btn-primary btn-block">Send Verification Code</button>
+      </form>
+      <form id="forgotPasswordVerifyForm" class="modal-form hidden">
+        <div class="form-group"><label for="forgotPasswordCode">Six-digit code</label><input type="text" id="forgotPasswordCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></div>
+        <button type="submit" class="btn btn-primary btn-block">Verify Code</button>
+        <button type="button" class="btn-link" id="btnResendPasswordCode">Resend code</button>
+        <button type="button" class="btn-link" id="btnChangeForgotStudentId">Use a different School ID</button>
+      </form>
+      <form id="forgotPasswordResetForm" class="modal-form hidden">
+        <div class="form-group"><label for="forgotNewPassword">New password (at least 8 characters; no spaces at the beginning or end)</label><input type="password" id="forgotNewPassword" minlength="8" maxlength="200" autocomplete="new-password" required /></div>
+        <div class="form-group"><label for="forgotConfirmPassword">Confirm new password</label><input type="password" id="forgotConfirmPassword" minlength="8" maxlength="200" autocomplete="new-password" required /></div>
+        <button type="submit" class="btn btn-primary btn-block">Save New Password</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="registerModalTitle"> Create ₱aldo Account</h3>
+        <button type="button" class="modal-x" id="btnCloseRegister" aria-label="Close dialog" title="Close dialog (Esc)">&times;</button>
+      </div>
+      <form id="registerForm" class="modal-form">
+        <div class="form-row"><div class="form-group f1"><label for="regName">Full Name *</label><input type="text" id="regName" placeholder="Juan Dela Cruz" required /></div><div class="form-group f1"><label for="regSid">CTU Student ID *</label><input type="text" id="regSid" placeholder="e.g. 1386338" required /></div></div>
+        <div class="form-group"><label for="regSchool">CTU Campus *</label><input type="text" id="regSchool" value="Cebu Technological University, Daanbantayan Campus" readonly required /></div>
+        <div class="form-group"><label for="regProgram">College Degree Program / Course *</label><input type="text" id="regProgram" placeholder="e.g. BS in Information Technology, BS in Civil Engineering, BSED, etc." required /></div>
+        <div class="form-row"><div class="form-group f1"><label for="regEmail">Institutional / Student Email *</label><input type="email" id="regEmail" placeholder="your.name@ctu.edu.ph" required /></div><div class="form-group f1"><label for="regPhone">Mobile *</label><input type="tel" id="regPhone" placeholder="09xxxxxxxxx" required /></div></div>
+        <div class="form-group"><label for="regCampusIdPhoto">Upload CTU Daanbantayan Campus student ID *</label><input type="file" id="regCampusIdPhoto" accept="image/jpeg,image/png,image/webp" required /><small>Upload a clear photo of your valid student ID (JPEG, PNG, or WebP, maximum 4 MB). Only the system owner can view it. Your account stays pending until verified.</small></div>
+        <div class="form-group"><label><input type="checkbox" id="regCampusConfirmed" required /> I confirm that I am enrolled at CTU Daanbantayan Campus and that this is my valid student ID. I consent to the system owner reviewing it for campus verification.</label></div>
+        <div class="form-row"><div class="form-group f1"><label for="regPass">Password (at least 8 characters) *</label><div class="password-input-wrap"><input type="password" id="regPass" minlength="8" required /><button type="button" class="password-visibility-toggle" data-toggle-password="regPass" aria-controls="regPass" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye-outline" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" /><circle class="eye-pupil" cx="12" cy="12" r="2.5" /><path class="eye-slash" d="m4 4 16 16" /></svg></button></div></div><div class="form-group f1"><label for="regConfirm">Confirm password *</label><div class="password-input-wrap"><input type="password" id="regConfirm" minlength="8" required /><button type="button" class="password-visibility-toggle" data-toggle-password="regConfirm" aria-controls="regConfirm" aria-label="Show confirm password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye-outline" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" /><circle class="eye-pupil" cx="12" cy="12" r="2.5" /><path class="eye-slash" d="m4 4 16 16" /></svg></button></div></div></div>
+        <button type="submit" class="btn btn-primary btn-block">Create Student Account ➔</button>
+        <p class="form-switch">Already enrolled and registered? <button type="button" class="btn-link" id="btnSwitchToLogin">Log In</button></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="adminPassModal" role="dialog" aria-modal="true" aria-labelledby="adminPassModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="adminPassModalTitle"> Admin Portal Access</h3>
+        <button type="button" class="modal-x" id="btnCloseAdminPass" aria-label="Close dialog" title="Close dialog (Esc)">&times;</button>
+      </div>
+      <form id="adminPassForm" class="modal-form">
+        <div class="form-group"><label for="adminEmailInput">Administrator School ID</label><input type="text" id="adminEmailInput" placeholder="Enter administrator school ID" required /></div>
+        <div class="form-group"><label for="adminPassInput">Password</label><div class="password-input-wrap"><input type="password" id="adminPassInput" placeholder="Enter administrator password" required /><button type="button" class="password-visibility-toggle" data-toggle-password="adminPassInput" aria-controls="adminPassInput" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="eye-outline" d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" /><circle class="eye-pupil" cx="12" cy="12" r="2.5" /><path class="eye-slash" d="m4 4 16 16" /></svg></button></div></div>
+        <button type="submit" class="btn btn-primary btn-block">Enter Admin Suite ➔</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="rentModal" role="dialog" aria-modal="true" aria-labelledby="rentModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="rentModalTitle">Rent Equipment</h3>
+        <button type="button" class="modal-x" id="btnCloseRent" aria-label="Close rental dialog" title="Close dialog (Esc)">&times;</button>
+      </div>
+      <form id="rentForm" class="modal-form">
+        <input type="hidden" id="rentItemId" />
+        <div class="selected-item-box" id="rentItemSummary"></div>
+        <div class="form-row"><div class="form-group f1"><label for="rentName">Student Name *</label><input type="text" id="rentName" required readonly /></div><div class="form-group f1"><label for="rentSid">CTU Student ID *</label><input type="text" id="rentSid" required readonly /></div></div>
+        <div class="form-group"><label for="rentPhone">Contact Number (admins may call you about this rental) *</label><input type="tel" id="rentPhone" maxlength="30" autocomplete="tel" placeholder="e.g. 09xx xxx xxxx or +63 9xx xxx xxxx" required /></div>
+        <div class="form-group"><label for="rentPickupStation">Pickup Station *</label><select id="rentPickupStation" required>
+          <option value="">Choose a pickup station</option>
+          <option value="CODETECH office">CODETECH office</option>
+          <option value="SSG office">SSG office</option>
+          <option value="Kalambuan Gymnatorium">Kalambuan Gymnatorium</option>
+          <option value="University Library">University Library</option>
+          <option value="Tmf Office">Tmf Office</option>
+          <option value="Smart Room">Smart Room</option>
+          <option value="Student Lounge">Student Lounge</option>
+          <option value="Canteen">Canteen</option>
+          <option value="ROTC building">ROTC building</option>
+          <option value="Education building">Education building</option>
+          <option value="COTE building">COTE building</option>
+          <option value="Administration Building">Administration Building</option>
+        </select></div>
+        <div class="form-row"><div class="form-group f1"><label for="rentStartDate">Rental Start Date *</label><input type="date" id="rentStartDate" required /></div><div class="form-group f1"><label for="rentDays">Duration (days) *</label><input type="number" id="rentDays" value="1" min="1" required /></div></div>
+        <div id="rentDurationWarning" class="duration-warning hidden" role="alert"></div>
+        <div class="form-row">
+          <div class="form-group f1">
+            <label for="rentPickupTime">Preferred Pickup Time Slot *</label>
+            <select id="rentPickupTime" required>
+              <option value="08:00 AM - 10:00 AM">08:00 AM – 10:00 AM (Morning 1)</option>
+              <option value="10:00 AM - 12:00 PM" selected>10:00 AM – 12:00 PM (Morning 2)</option>
+              <option value="01:00 PM - 03:00 PM">01:00 PM – 03:00 PM (Afternoon 1)</option>
+              <option value="03:00 PM - 05:00 PM">03:00 PM – 05:00 PM (Afternoon 2)</option>
+            </select>
+          </div>
+          <div class="form-group f1">
+            <label for="rentReturnTime">Return Deadline Time</label>
+            <input type="text" id="rentReturnTime" value="Before 05:00 PM (Hub Closing)" readonly style="background:var(--surface-alt);cursor:not-allowed;" />
+          </div>
+        </div>
+        <div class="form-group"><label for="rentPay">Preferred Payment Method *</label><select id="rentPay" required><option value="Cash">Cash</option><option value="GCash">GCash</option><option value="Maya">Maya Pay</option></select></div>
+        <p class="pickup-note" id="rentAvailability" role="status">Choose a rental start date and duration to check availability.</p>
+        <p class="pickup-note"><strong>Important:</strong> If this rental request is not approved or rejected within 24 hours, it will be considered rejected.</p>
+        <p class="pickup-note">Rentals are served only at Cebu Technological University, Daanbantayan Campus, Agujo, Daanbantayan, Cebu.</p>
+        <div class="cost-breakdown" id="rentCost"></div>
+        <div id="rentModalSubmitNotice" class="modal-submit-notice hidden" role="alert"></div>
+        <div class="modal-btns">
+          <button type="button" class="btn btn-outline" id="btnCancelRent">Cancel</button>
+          <div class="rent-submit-wrapper" id="rentSubmitWrapper" style="display:inline-block;">
+            <button type="submit" class="btn btn-primary" id="btnSubmitRent">Submit Rental Request ➔</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="inventoryItemModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="inventoryItemModalTitle">Add Rental Item</h3>
+        <button type="button" class="modal-x" id="btnCloseInventoryItem">&times;</button>
+      </div>
+      <form id="inventoryItemForm" class="modal-form">
+        <input type="hidden" id="inventoryItemId" />
+        <div class="form-group"><label for="inventoryItemName">Item name *</label><input id="inventoryItemName" maxlength="190" required /></div>
+        <div class="form-row">
+          <div class="form-group f1"><label for="inventoryItemCategory">Category *</label><select id="inventoryItemCategory" required><option value="microcontroller">Microcontroller</option><option value="prototyping">Prototyping</option><option value="iot">IoT &amp; Wireless</option><option value="cables">Cables</option><option value="stationery">Stationery &amp; Tools</option></select></div>
+          <div class="form-group f1"><label for="inventoryItemCondition">Condition *</label><select id="inventoryItemCondition" required><option>Good</option><option>Excellent</option><option>Fair</option></select></div>
+        </div>
+        <div class="form-group"><label for="inventoryItemDescription">Description *</label><textarea id="inventoryItemDescription" rows="2" maxlength="2000" required></textarea></div>
+        <div class="form-group"><label for="inventoryItemSpecs">Specifications (one per line)</label><textarea id="inventoryItemSpecs" rows="3"></textarea></div>
+        <div class="form-row">
+          <div class="form-group f1"><label for="inventoryItemRate">Daily rate (₱) *</label><input type="number" id="inventoryItemRate" min="0" step="0.01" required /></div>
+          <div class="form-group f1"><label for="inventoryItemDeposit">Deposit (₱) *</label><input type="number" id="inventoryItemDeposit" min="0" step="0.01" required /></div>
+          <div class="form-group f1"><label for="inventoryItemStock">Stock *</label><input type="number" id="inventoryItemStock" min="1" step="1" required /></div>
+        </div>
+        <div class="modal-btns"><button type="button" class="btn btn-outline" id="btnCancelInventoryItem">Cancel</button><button type="submit" class="btn btn-primary">Save Item</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="damageReportModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Report Damage or Loss</h3>
+        <button type="button" class="modal-x" id="btnCloseDamageReport">&times;</button>
+      </div>
+      <form id="damageReportForm" class="modal-form">
+        <div class="form-group"><label for="damageRentalId">Rental *</label><select id="damageRentalId" required></select></div>
+        <div class="form-group"><label for="damageType">Report type *</label><select id="damageType" required><option value="damaged">Item is damaged/broken</option><option value="lost">Item is lost</option></select></div>
+        <div class="form-group"><label for="damageDescription">Describe what happened *</label><textarea id="damageDescription" rows="4" maxlength="2000" required placeholder="Describe the damage or when and how the item was lost."></textarea></div>
+        <div class="form-group"><label for="damageEstimatedCost">Estimated repair/replacement cost (optional)</label><input type="number" id="damageEstimatedCost" min="0" step="0.01" placeholder="Leave blank if unknown" /></div>
+        <p class="pickup-note">This submits a report for staff review. Staff must document repair/replacement cost; no fine or deposit deduction is automatic.</p>
+        <div class="modal-btns"><button type="button" class="btn btn-outline" id="btnCancelDamageReport">Cancel</button><button type="submit" class="btn btn-danger">Submit Report</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="paymentModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3>Record Payment</h3>
+        <button type="button" class="modal-x" id="btnClosePayment">&times;</button>
+      </div>
+      <form id="paymentForm" class="modal-form">
+        <div class="form-group"><label for="paymentRentalId">Rental *</label><select id="paymentRentalId" required></select></div>
+        <div class="form-group"><label for="paymentType">Record type *</label><select id="paymentType" required><option value="rental_fee">Rental fee received</option><option value="deposit">Security deposit received</option><option value="refund">Refund issued</option><option value="fine">Fine received</option></select></div>
+        <div class="form-group"><label for="paymentAmount">Amount (₱) *</label><input type="number" id="paymentAmount" min="0.01" max="99999999.99" step="0.01" required /></div>
+        <div class="form-group"><label for="paymentMethod">Method *</label><select id="paymentMethod" required><option value="Cash">Cash</option><option value="GCash">GCash</option><option value="Maya">Maya</option><option value="Other">Other</option></select></div>
+        <div class="form-group"><label for="paymentReference">Transaction/reference number</label><input type="text" id="paymentReference" maxlength="120" /></div>
+        <p class="pickup-note">Only record money actually received or a refund actually issued. This form does not process payments.</p>
+        <div class="modal-btns"><button type="button" class="btn btn-outline" id="btnCancelPayment">Cancel</button><button type="submit" class="btn btn-primary">Save Payment Record</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="rentalPaymentModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3>Record Rental Fee &amp; Deposit</h3>
+        <button type="button" class="modal-x" id="btnCloseRentalPayment" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="rentalPaymentForm" class="modal-form">
+        <input type="hidden" id="rentalPaymentId" />
+        <p class="pickup-note" id="rentalPaymentSummary"></p>
+        <div class="form-group">
+          <label for="rentalPaymentMethod">Payment method *</label>
+          <select id="rentalPaymentMethod" required>
+            <option value="Cash">Cash</option><option value="GCash">GCash</option>
+            <option value="Maya">Maya</option><option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rentalPaymentReference">Transaction/reference number</label>
+          <input type="text" id="rentalPaymentReference" maxlength="120" />
+        </div>
+        <label class="pickup-note" style="display:flex;align-items:flex-start;gap:0.5rem;">
+          <input type="checkbox" id="rentalPaymentConfirmed" required />
+          <span>I confirm the displayed outstanding rental fee and deposit have both actually been received.</span>
+        </label>
+        <p class="pickup-note">This records both remaining balances in one operation. It does not process a payment. Already-recorded amounts are excluded.</p>
+        <div class="modal-btns">
+          <button type="button" class="btn btn-outline" id="btnCancelRentalPayment">Cancel</button>
+          <button type="submit" class="btn btn-primary">Record Both Payments</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="timeOverrideModal" role="dialog" aria-modal="true" aria-labelledby="timeOverrideTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="timeOverrideTitle">Adjust Rental Schedule</h3>
+        <button type="button" class="modal-x" id="btnCloseTimeOverride" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="timeOverrideForm" class="modal-form">
+        <input type="hidden" id="toRentalId" />
+        <div class="form-group">
+          <label for="toItemStudent">Rental / Student</label>
+          <input type="text" id="toItemStudent" readonly style="background:var(--surface-alt);cursor:not-allowed;" />
+        </div>
+        <div class="form-group">
+          <label for="toPickupTime">Pickup Time Slot</label>
+          <select id="toPickupTime">
+            <option value="08:00 AM - 10:00 AM">08:00 AM – 10:00 AM (Morning 1)</option>
+            <option value="10:00 AM - 12:00 PM">10:00 AM – 12:00 PM (Morning 2)</option>
+            <option value="01:00 PM - 03:00 PM">01:00 PM – 03:00 PM (Afternoon 1)</option>
+            <option value="03:00 PM - 05:00 PM">03:00 PM – 05:00 PM (Afternoon 2)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="toDueDate">Due Date</label>
+          <input type="date" id="toDueDate" required />
+        </div>
+        <div class="form-group">
+          <label for="toReturnTime">Return Deadline Time</label>
+          <select id="toReturnTime">
+            <option value="04:00 PM">04:00 PM</option>
+            <option value="05:00 PM">05:00 PM (Standard Hub Closing)</option>
+            <option value="06:00 PM">06:00 PM (Extended Slot)</option>
+            <option value="07:00 PM">07:00 PM (Defense Night Class)</option>
+          </select>
+        </div>
+        <p class="pickup-note">Admin override allows custom pickup windows and return deadline extensions for students.</p>
+        <div class="modal-btns">
+          <button type="button" class="btn btn-outline" id="btnCancelTimeOverride">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Schedule Override</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="returnModal" role="dialog" aria-modal="true" aria-labelledby="returnModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3 id="returnModalTitle">Process Equipment Return</h3>
+        <button type="button" class="modal-x" id="btnCloseReturnModal" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="markReturnForm" class="modal-form">
+        <input type="hidden" id="mrRentalId" />
+        <div class="form-group">
+          <label for="mrItemStudent">Rental / Student</label>
+          <input type="text" id="mrItemStudent" readonly style="background:var(--surface-alt);cursor:not-allowed;" />
+        </div>
+        <div class="form-group">
+          <label for="mrReturnStation">Return Station *</label>
+          <select id="mrReturnStation" required>
+            <option value="">Choose a return station</option>
+            <option value="CODETECH office">CODETECH office</option>
+            <option value="SSG office">SSG office</option>
+            <option value="Kalambuan Gymnatorium">Kalambuan Gymnatorium</option>
+            <option value="University Library">University Library</option>
+            <option value="Tmf Office">Tmf Office</option>
+            <option value="Smart Room">Smart Room</option>
+            <option value="Student Lounge">Student Lounge</option>
+            <option value="Canteen">Canteen</option>
+            <option value="ROTC building">ROTC building</option>
+            <option value="Education building">Education building</option>
+            <option value="COTE building">COTE building</option>
+            <option value="Administration Building">Administration Building</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mrCondition">Condition on Return *</label>
+          <select id="mrCondition" required>
+            <option value="Excellent">Excellent (Like new)</option>
+            <option value="Good" selected>Good (Normal wear)</option>
+            <option value="Fair">Fair (Noticeable scratches / wear)</option>
+            <option value="Damaged">Damaged (Broken / missing parts)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mrNotes">Inspection &amp; Return Notes</label>
+          <textarea id="mrNotes" rows="3" maxlength="2000" placeholder="Optional notes regarding physical condition, missing wires, scratches, etc."></textarea>
+        </div>
+        <p class="pickup-note">Good/Fair/Excellent returns qualify for a full deposit refund. A Damaged return is removed from rentable stock until repaired, creates an incident report, and requires a documented staff assessment; no charge is automatic.</p>
+        <div class="modal-btns">
+          <button type="button" class="btn btn-outline" id="btnCancelReturnModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">✓ Confirm Return</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="userNotificationsModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Your Notifications</h3>
+        <button type="button" class="modal-x" id="btnCloseNotifications">&times;</button>
+      </div>
+      <div class="notification-list" id="userNotificationsList" aria-live="polite"></div>
+      <div class="modal-btns"><button type="button" class="btn btn-outline" id="btnDismissNotifications">Close</button></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="profileModalTitle">My Profile &amp; Settings</h3>
+        <button type="button" class="modal-x" id="btnCloseProfile" aria-label="Close dialog" title="Close dialog (Esc)">&times;</button>
+      </div>
+      <form id="profileForm" class="modal-form">
+        <div class="profile-summary">
+          <span class="user-avatar-lg" id="profileAvatar">SR</span>
+          <div><strong id="profileDisplayName"></strong><small id="profileDisplayRole">Student account</small></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group f1"><label for="profileName">Full Name *</label><input type="text" id="profileName" maxlength="140" required /></div>
+          <div class="form-group f1"><label for="profileStudentId">Student ID</label><input type="text" id="profileStudentId" readonly /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group f1"><label for="profileEmail">Email *</label><input type="email" id="profileEmail" maxlength="190" required /></div>
+          <div class="form-group f1"><label for="profilePhone">Mobile *</label><input type="tel" id="profilePhone" maxlength="30" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group f1"><label for="profileSchool">CTU Daanbantayan Campus</label><input type="text" id="profileSchool" value="Cebu Technological University, Daanbantayan Campus" maxlength="190" readonly required /></div>
+          <div class="form-group f1"><label for="profileProgram">Program *</label><input type="text" id="profileProgram" maxlength="190" required /></div>
+        </div>
+        <div class="form-group"><label for="profilePassword">New Password (leave blank to keep current)</label><input type="password" id="profilePassword" minlength="8" maxlength="200" placeholder="At least 8 characters" /></div>
+        <div class="modal-btns">
+          <button type="button" class="btn btn-outline" id="btnCancelProfile">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div class="toast-box" id="toastBox"></div>
+
+  <script src="app.js?v=20261205-campus-id-verification-v1"></script>
+</body>
+</html>

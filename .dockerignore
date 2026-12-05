@@ -1,0 +1,8 @@
+.git
+.env
+.env.*
+config.local.php
+private_uploads/
+test_admin.php
+reset_admin.php
+*.log
