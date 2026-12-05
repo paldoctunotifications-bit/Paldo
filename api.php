@@ -1174,7 +1174,10 @@ try {
         }
 
         if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
-            require_admin();
+            $admin = require_admin();
+            if (!is_system_owner($admin)) {
+                respond(403, ['error' => 'Only the system owner can change System Settings.']);
+            }
             $data = request_data();
             $overdueRate = filter_var($data['overdueRate'] ?? null, FILTER_VALIDATE_FLOAT);
             $maxDuration = filter_var($data['maxDuration'] ?? null, FILTER_VALIDATE_INT);

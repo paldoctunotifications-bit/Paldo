@@ -768,6 +768,8 @@
     var isOwner = Boolean(state.user && state.user.isOwner);
     var helpNav = document.querySelector('[data-av="admin-help"]');
     if (helpNav) helpNav.classList.toggle("hidden", !isOwner);
+    var settingsNav = document.querySelector('[data-av="admin-settings"]');
+    if (settingsNav) settingsNav.classList.toggle("hidden", !isOwner);
     navigateAdmin("admin-dashboard");
     return Promise.all([loadInventory(), loadRentals(), loadAdminUsers(), loadDamageReports(), loadAdminOperations(), loadSettings()]).then(function () {
       updateAdminMetrics();
@@ -797,6 +799,10 @@
   function navigateAdmin(view) {
     if (view === "admin-help" && (!state.user || !state.user.isOwner)) {
       showToast("Only the system owner can access Help & Marketplace.", "error");
+      view = "admin-dashboard";
+    }
+    if (view === "admin-settings" && (!state.user || !state.user.isOwner)) {
+      showToast("Only the system owner can access System Settings.", "error");
       view = "admin-dashboard";
     }
     state.currentAdminView = view;
@@ -1185,6 +1191,8 @@
   function renderAdminHelp() {
     var campusVerifications = $("adminCampusVerifications");
     if (campusVerifications) {
+      var idCard = campusVerifications.closest(".admin-card");
+      if (idCard) idCard.classList.toggle("hidden", !(state.user && state.user.isOwner));
       var verificationRows = state.adminData.campusVerifications || [];
       campusVerifications.innerHTML = !state.adminData.campusVerificationOwner
         ? '<p class="empty-state">Only the system owner can review campus ID images.</p>'
