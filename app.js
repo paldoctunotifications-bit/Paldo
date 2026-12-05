@@ -1075,6 +1075,11 @@
         guideWrap.innerHTML =
           '<div class="provider-status-pill pending"><strong>⏳ Rental Provider Application: Pending Review</strong>' +
           '<p>Thanks for applying. Your application is awaiting administrator review. You are not officially approved yet, and Admin Portal access is not available until approval.</p></div>';
+      } else if (application && application.status === "rejected" &&
+                 application.reviewNote === "Your rental provider account has been revoked.") {
+        guideWrap.innerHTML =
+          '<div class="provider-status-pill rejected"><strong>🚫 Your rental provider account has been revoked</strong>' +
+          '<br><small>Administrator access was removed from your account. Please apply again under <strong>Rent out my item</strong>.</small></div>';
       } else if (application && application.status === "rejected") {
         guideWrap.innerHTML =
           '<div class="provider-status-pill rejected"><strong>❌ Rental Provider Application: Rejected</strong>' +
