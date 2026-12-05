@@ -1332,6 +1332,35 @@
     showModal("timeOverrideModal");
   }
 
+  function nowMinutesPhilippines() {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Manila", hour: "2-digit", minute: "2-digit", hour12: false
+    }).formatToParts(new Date());
+    var h = 0, m = 0;
+    parts.forEach(function (p) {
+      if (p.type === "hour") h = parseInt(p.value, 10) % 24;
+      if (p.type === "minute") m = parseInt(p.value, 10);
+    });
+    return h * 60 + m;
+  }
+
+  function syncPickupSlots() {
+    var sel = $("rentPickupTime");
+    if (!sel) return;
+    var isToday = $("rentStartDate").value === todayPhilippines();
+    var now = nowMinutesPhilippines();
+    var firstOpen = null;
+    Array.prototype.forEach.call(sel.options, function (o) {
+      var mt = /-\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*$/i.exec(o.value);
+      var end = mt ? ((parseInt(mt[1], 10) % 12) + (mt[3].toUpperCase() === "PM" ? 12 : 0)) * 60 + parseInt(mt[2], 10) : 0;
+      o.disabled = !!(isToday && mt && end <= now);
+      if (!o.disabled && !firstOpen) firstOpen = o;
+    });
+    if (sel.options[sel.selectedIndex] && sel.options[sel.selectedIndex].disabled && firstOpen) {
+      sel.value = firstOpen.value;
+    }
+  }
+
   function openRentModal(itemId) {
     if (state.loggedIn) {
       loadRentals().then(function () {
@@ -1370,6 +1399,7 @@
     $("rentStartDate").min = todayPhilippines();
     $("rentStartDate").value = todayPhilippines();
 
+    syncPickupSlots();
     updateRentCost(item);
     checkDurationLimit();
     updateRentAvailability();
@@ -3540,6 +3570,7 @@
 
     if ($("rentStartDate")) {
       $("rentStartDate").addEventListener("change", function () {
+        syncPickupSlots();
         var item = state.inventory.find(function (inventoryItem) {
           return inventoryItem.id === $("rentItemId").value;
         });
