@@ -1688,6 +1688,10 @@ try {
                     'UPDATE admin_users SET is_active = 0 WHERE LOWER(email) = LOWER(:email)'
                 );
                 $removeAdmin->execute(['email' => $targetUser['email']]);
+                $db->prepare(
+                    "UPDATE rental_provider_applications SET status = 'rejected', review_note = :note
+                     WHERE user_id = :id AND status = 'approved'"
+                )->execute(['note' => 'Your rental provider account has been revoked.', 'id' => $userId]);
                 $db->commit();
                 respond(200, ['ok' => true, 'role' => 'student']);
             }
@@ -2193,6 +2197,12 @@ try {
             respond(200, ['applications' => $statement->fetchAll(), 'isOwner' => is_system_owner($admin)]);
         }
         $user = require_user();
+        // An approved application whose owner is no longer an admin was revoked: reopen it for reapplication.
+        $db->prepare(
+            "UPDATE rental_provider_applications a JOIN users u ON u.id = a.user_id
+             SET a.status = 'rejected', a.review_note = :note
+             WHERE a.user_id = :user_id AND a.status = 'approved' AND u.role <> 'admin'"
+        )->execute(['note' => 'Your rental provider account has been revoked.', 'user_id' => $user['id']]);
         $statement = $db->prepare(
             'SELECT a.id, a.year_level AS yearLevel, a.status, a.review_note AS reviewNote,
                     a.created_at AS createdAt, u.role AS userRole
