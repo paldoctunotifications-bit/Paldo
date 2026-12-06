@@ -3655,6 +3655,45 @@ try {
         respond(200, ['ok' => true, 'status' => $nextStatus]);
     }
 
+    if ($action === 'rental-cancel' && $_SERVER['REQUEST_METHOD'] === 'PATCH') {
+        $admin = require_admin();
+        $data = request_data();
+        $rentalId = filter_var($data['id'] ?? null, FILTER_VALIDATE_INT);
+        if (!$rentalId) {
+            respond(422, ['error' => 'Choose a valid rental.']);
+        }
+        $db->beginTransaction();
+        $q = $db->prepare(
+            'SELECT r.id, r.user_id, r.status, i.owner_user_id
+             FROM rentals r JOIN inventory i ON i.id = r.inventory_id
+             WHERE r.id = :id FOR UPDATE'
+        );
+        $q->execute(['id' => $rentalId]);
+        $rental = $q->fetch();
+        if (!$rental || $rental['status'] !== 'approved') {
+            $db->rollBack();
+            respond(409, ['error' => 'Only approved rentals that have not been picked up can be cancelled. Refresh the rental list.']);
+        }
+        if (!can_admin_manage_item($db, $admin, $rental['owner_user_id'])) {
+            $db->rollBack();
+            respond(403, ['error' => 'You can only cancel rentals for your own items.']);
+        }
+        $db->prepare("UPDATE rentals SET status = 'rejected' WHERE id = :id AND status = 'approved'")
+            ->execute(['id' => $rentalId]);
+        $db->prepare(
+            'INSERT INTO notifications (user_id, rental_id, subject, message, created_by)
+             VALUES (:user_id, :rental_id, :subject, :message, :created_by)'
+        )->execute([
+            'user_id' => $rental['user_id'],
+            'rental_id' => $rentalId,
+            'subject' => 'Rental cancelled',
+            'message' => 'Your approved rental (LN-' . $rentalId . ') was cancelled by the administrator. Please contact the administrator if you need more information.',
+            'created_by' => $admin['id'],
+        ]);
+        $db->commit();
+        respond(200, ['ok' => true, 'status' => 'rejected']);
+    }
+
     if ($action === 'rental-confirm' && $_SERVER['REQUEST_METHOD'] === 'PATCH') {
         require_method('PATCH');
         $user = require_user();

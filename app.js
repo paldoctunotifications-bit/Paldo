@@ -1808,7 +1808,9 @@
             : "<span class='tag tag-success'>Fee &amp; deposit recorded</span> ";
           actionButtons +=
             "<button type='button' class='btn btn-primary btn-xs' data-pickup-rental='" +
-            escapeHtml(rq.id) + "'>Verify &amp; mark picked up</button>";
+            escapeHtml(rq.id) + "'>Verify &amp; mark picked up</button> " +
+            "<button type='button' class='btn btn-danger btn-xs' data-cancel-rental='" +
+            escapeHtml(rq.id) + "'>Cancel</button>";
         } else if (rq.status === "active") {
           actionButtons = "<button type='button' class='btn btn-outline btn-xs' data-return-rental='" +
             escapeHtml(rq.id) + "'>Mark returned</button>";
@@ -2703,6 +2705,17 @@
           return;
         }
         openRentalPaymentForm(rentalPayment);
+        return;
+      }
+
+      if (t.matches("[data-cancel-rental]")) {
+        var cancelId = t.getAttribute("data-cancel-rental");
+        if (!window.confirm("Cancel approved rental LN-" + cancelId + "? The student will be notified.")) return;
+        apiRequest("rental-cancel", { method: "PATCH", body: { id: cancelId } })
+          .then(function () {
+            showToast("Rental cancelled; the student was notified.", "success");
+            return Promise.all([loadRentals(), loadInventory()]);
+          }).catch(showRequestError);
         return;
       }
 
