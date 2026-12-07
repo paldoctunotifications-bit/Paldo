@@ -1679,3 +1679,12 @@ body[data-theme="dark"] .contact-tile small { color: #536b87; }
   .rt-dot { width: 26px; height: 26px; font-size: 0.8rem; }
   .rt-step + .rt-step::before { top: 12px; }
 }
+
+/* Sign-up terms and conditions */
+.terms-box { max-height: 220px; overflow-y: auto; border: 1px solid var(--border, #d0d5dd); border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.5; text-align: left; }
+.terms-box h3 { margin: 0 0 8px; font-size: 15px; }
+.terms-box h4, .terms-agreement h4 { margin: 12px 0 4px; font-size: 13px; }
+.terms-box ol { margin: 0; padding-left: 22px; }
+.terms-agreement { font-size: 13px; line-height: 1.5; text-align: left; }
+.terms-agreement p { margin: 4px 0; }
+.terms-agreement label { display: flex; gap: 8px; align-items: flex-start; font-weight: 600; margin-top: 8px; }
