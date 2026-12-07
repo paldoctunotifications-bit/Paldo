@@ -1636,11 +1636,14 @@ try {
 
     if ($action === 'users' && $_SERVER['REQUEST_METHOD'] === 'GET') {
         require_admin();
+        ensure_campus_verifications_table($db);
         $statement = $db->query(
             "SELECT u.id, u.student_id AS studentId, u.full_name AS name, u.school, u.program, u.email,
                     COUNT(CASE WHEN r.status = 'active' THEN 1 END) AS activeRentals
              FROM users u LEFT JOIN rentals r ON r.user_id = u.id
-             WHERE u.role = 'student' GROUP BY u.id ORDER BY u.full_name"
+             LEFT JOIN campus_verifications cv ON cv.user_id = u.id
+             WHERE u.role = 'student' AND (cv.status IS NULL OR cv.status <> 'rejected')
+             GROUP BY u.id ORDER BY u.full_name"
         );
         respond(200, ['users' => $statement->fetchAll()]);
     }
