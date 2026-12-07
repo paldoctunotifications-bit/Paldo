@@ -717,6 +717,21 @@ try {
 
         try {
             $db->beginTransaction();
+            // A rejected signup must not block the same student from applying again:
+            // remove the rejected account (its verification row cascades) so the ID/email are free.
+            $rejected = $db->prepare(
+                "SELECT u.id, v.student_id_photo FROM users u
+                 JOIN campus_verifications v ON v.user_id = u.id
+                 WHERE v.status = 'rejected' AND u.role = 'student'
+                   AND (LOWER(u.student_id) = LOWER(:student_id) OR LOWER(u.email) = LOWER(:email))
+                 FOR UPDATE"
+            );
+            $rejected->execute(['student_id' => $studentId, 'email' => $email]);
+            $oldPhotos = [];
+            foreach ($rejected->fetchAll() as $old) {
+                $db->prepare('DELETE FROM users WHERE id = :id')->execute(['id' => $old['id']]);
+                $oldPhotos[] = (string)$old['student_id_photo'];
+            }
             $statement = $db->prepare(
                 'INSERT INTO users (student_id, full_name, email, phone, school, program, password_hash)
                  VALUES (:student_id, :full_name, :email, :phone, :school, :program, :password_hash)'
@@ -739,6 +754,12 @@ try {
                 'photo' => $photoFile,
             ]);
             $db->commit();
+            foreach ($oldPhotos as $oldPhoto) {
+                $oldPath = $uploadDirectory . DIRECTORY_SEPARATOR . $oldPhoto;
+                if (preg_match('/^[a-f0-9]{64}\\.(jpg|png|webp)$/', $oldPhoto) && is_file($oldPath)) {
+                    unlink($oldPath);
+                }
+            }
         } catch (Throwable $exception) {
             if ($db->inTransaction()) {
                 $db->rollBack();
