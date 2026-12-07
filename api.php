@@ -1650,12 +1650,15 @@ try {
 
     if ($action === 'admin-users' && $_SERVER['REQUEST_METHOD'] === 'GET') {
         require_admin();
+        ensure_campus_verifications_table($db);
         $statement = $db->query(
             "SELECT u.id, u.student_id AS studentId, u.full_name AS name, u.email,
                     u.role, u.school, u.program,
                     LOWER(u.email) = LOWER('" . SYSTEM_OWNER_EMAIL . "') AS isOwner,
                     COUNT(CASE WHEN r.status = 'active' THEN 1 END) AS activeRentals
              FROM users u LEFT JOIN rentals r ON r.user_id = u.id
+             LEFT JOIN campus_verifications cv ON cv.user_id = u.id
+             WHERE cv.status IS NULL OR cv.status <> 'rejected'
              GROUP BY u.id ORDER BY u.full_name"
         );
         respond(200, ['users' => $statement->fetchAll()]);
