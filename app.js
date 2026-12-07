@@ -3339,6 +3339,7 @@
               program: $("regProgram").value.trim(),
               password: $("regPass").value,
               campusConfirmed: $("regCampusConfirmed").checked,
+              termsAccepted: $("regTermsAccepted").checked,
               campusIdPhoto: photoData
             }
           });

@@ -679,6 +679,9 @@ try {
         if (($data['campusConfirmed'] ?? false) !== true) {
             respond(422, ['error' => 'Confirm that you are enrolled at CTU Daanbantayan Campus and that this is your valid student ID.']);
         }
+        if (($data['termsAccepted'] ?? false) !== true) {
+            respond(422, ['error' => 'You must read and agree to the PALDO Terms and Conditions to create an account.']);
+        }
         if ($email === false || strlen($password) < 8 || strlen($password) > 200) {
             respond(422, ['error' => 'Enter a valid email and a password of at least 8 characters.']);
         }
